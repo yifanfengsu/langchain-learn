@@ -1,0 +1,13 @@
+langchain
+langchain-core
+langchain-community
+langchain-deepseek
+langchain-text-splitters
+langchain-chroma
+langchain-huggingface
+chromadb
+sentence-transformers
+python-dotenv
+fastapi
+uvicorn
+pydantic

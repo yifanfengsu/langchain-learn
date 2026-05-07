@@ -1,0 +1,94 @@
+【存储审计｜trade-journal】
+
+结论：
+- localStorage：存在直接证据
+- IndexedDB：当前扫描范围内未发现直接证据
+- 后端 API / 网络请求：当前扫描范围内未发现直接证据
+- 数据库依赖：当前扫描范围内未发现数据库相关依赖
+
+关键 flags：
+- has_localstorage_get=True
+- has_localstorage_set=True
+- has_storage_key=True
+- has_indexeddb=False
+- has_network_fetch=False
+- api_route_file_count=0
+- evidence_row_count=26
+
+证据来源：
+1. src/lib/i18n.ts
+2. src/components/providers/LanguageProvider.tsx
+3. src/components/providers/UserSettingsProvider.tsx
+4. src/components/providers/PlaybookStoreProvider.tsx
+5. src/components/providers/TradeStoreProvider.tsx
+6. src/components/providers/GoalStoreProvider.tsx
+7. src/components/providers/ReviewStoreProvider.tsx
+8. src/components/providers/NotesStoreProvider.tsx
+9. src/components/providers/PeriodReportStoreProvider.tsx
+
+审计摘要：
+好的，作为严谨的软件工程审计助手，我将严格遵循您的指示，仅基于您提供的证据表进行分析和回答。
+
+---
+
+### 一、结论
+
+以下判断完全基于您提供的当前源码扫描范围。对于有直接证据的项目，可以给出确定性结论；对于无直接证据的项目，将使用限定性表述。
+
+### 二、localStorage 直接证据
+
+**结论：存在大量 localStorage 直接证据。** 项目广泛使用 `localStorage` 进行数据持久化，涉及语言设置、用户设置、交易记录、目标、复盘笔记、周期报告等多个模块。
+
+具体证据如下：
+
+1.  **语言设置 (Locale)**
+    *   **存储键 (Key):** `trade-journal-locale`
+    *   **来源文件:** `src/lib/i18n.ts:21`
+    *   **setItem 证据:**
+        *   `src/components/providers/LanguageProvider.tsx:43`
+        *   `src/components/providers/LanguageProvider.tsx:60`
+    *   **getItem 证据:**
+        *   `src/components/providers/LanguageProvider.tsx:48`
+        *   `src/components/providers/LanguageProvider.tsx:52`
+
+2.  **用户设置 (User Settings)**
+    *   **存储键 (Key):** `trade-journal-settings-v1`
+    *   **来源文件:** `src/components/providers/UserSettingsProvider.tsx:20`
+    *   **setItem 证据:**
+        *   `src/components/providers/UserSettingsProvider.tsx:44`
+    *   **getItem 证据:**
+        *   `src/components/providers/UserSettingsProvider.tsx:62`
+
+3.  **交易记录 (Trades)**
+    *   **存储键 (Key):** `trade-journal-trades-v1`
+    *   **来源文件:** `src/components/providers/TradeStoreProvider.tsx:23`
+    *   **setItem 证据:**
+        *   `src/components/providers/TradeStoreProvider.tsx:124`
+    *   **getItem 证据:**
+        *   `src/components/providers/TradeStoreProvider.tsx:139`
+
+4.  **交易策略 (Playbooks)**
+    *   **存储键 (Key):** `trade-journal-playbooks-v1`
+    *   **来源文件:** `src/components/providers/PlaybookStoreProvider.tsx:21`
+    *   **setItem 证据:**
+        *   `src/components/providers/PlaybookStoreProvider.tsx:66`
+    *   **getItem 证据:**
+        *   `src/components/providers/PlaybookStoreProvider.tsx:82`
+
+5.  **交易目标 (Goals)**
+    *   **存储键 (Key):** `trade-journal-goals-v1`
+    *   **来源文件:** `src/components/providers/GoalStoreProvider.tsx:18`
+    *   **setItem 证据:**
+        *   `src/components/providers/GoalStoreProvider.tsx:64`
+    *   **getItem 证据:**
+        *   `src/components/providers/GoalStoreProvider.tsx:81`
+
+6.  **每日复盘 (Reviews)**
+    *   **存储键 (Key):** `trade-journal-daily-reviews-v1`
+    *   **来源文件:** `src/components/providers/ReviewStoreProvider.tsx:22`
+    *   **setItem 证据:**
+        *   `src/components/providers/ReviewSto
+
+... [已截断]
+
+Token：input=1340, output=1517, total=2857

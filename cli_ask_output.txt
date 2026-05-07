@@ -1,0 +1,52 @@
+【RAG 问答｜trade-journal】
+问题：这个交易日志网站是什么技术栈？请基于项目文件回答。
+
+回答：
+一、结论
+该交易日志网站是一个基于 **Next.js 16** 和 **React 19** 构建的**前端单页应用**。本次检索上下文未发现后端 API、数据库或服务端数据层的直接证据，因此不能将其称为全栈项目。
+
+二、直接证据
+1. **框架与运行时**：`package.json` 中明确声明依赖 `"next": "16.2.4"`、`"react": "19.2.4"`、`"react-dom": "19.2.4"`，且脚本包含 `"dev": "next dev"`、`"build": "next build"`、`"start": "next start"`，证明项目使用 Next.js 作为框架。
+2. **类型系统**：`"typescript": "^5"` 作为 devDependency，表明项目使用 TypeScript。
+3. **样式方案**：`"tailwindcss": "^4"` 和 `"@tailwindcss/postcss": "^4"` 作为 devDependency，且 `src/app/globals.css` 被导入，证明使用 Tailwind CSS 4 进行样式编写。
+4. **UI 组件与图标**：依赖 `"lucide-react": "^1.11.0"`（图标库）、`"clsx": "^2.1.1"` 和 `"tailwind-merge": "^3.5.0"`（类名合并工具）、`"recharts": "^3.8.1"`（图表库）。
+5. **日期处理**：依赖 `"date-fns": "^4.1.0"` 用于日期格式化与计算。
+6. **国际化**：`src/lib/i18n.ts` 文件中定义了中英文双语字典，且 `layout.tsx` 中 `html` 标签设置了 `lang="zh-CN"`，证明项目内置中英文切换功能。
+
+三、线索、推断与不确定性
+- **线索**：`src/lib/review-seed.ts` 中存在 `getSeedDailyReviews` 函数，暗示项目可能包含“演示数据”或“种子数据”功能；`docs/QA_CHECKLIST.md` 中提及“备份与恢复”、“导入/导出 JSON”等操作，提示数据可能以文件形式持久化。
+- **推断**：基于 `QA_CHECKLIST.md` 中“导出备份，确认 JSON 包含 settings、trades、dailyReviews...”的描述，以及未发现任何后端 API 或数据库连接代码，推断数据存储很可能采用**浏览器本地存储**（如 localStorage 或 IndexedDB），但本次检索上下文**未提供直接代码证据**。
+- **不确定性**：
+  - 本次检索上下文**未发现后端 API 直接证据**，因此无法确认是否存在后端服务。
+  - 本次检索上下文**未发现 IndexedDB 直接证据**，因此无法确认是否使用 IndexedDB。
+  - 本次检索上下文**未发现 localStorage 直接代码调用**（`has_direct_localstorage_get_or_set=false`），因此不能声称使用 localStorage。
+
+四、涉及文件
+- `package.json`（框架、依赖、脚本）
+- `src/app/layout.tsx`（根布局、国际化语言设置）
+- `src/lib/i18n.ts`（中英文词典定义）
+- `src/app/trades/page.tsx`（路由页面示例）
+- `src/components/trades/TradesTable.tsx`（组件示例）
+- `src/lib/review-seed.ts`（种子数据函数）
+- `src/lib/report-calculations.ts`（报告计算逻辑）
+- `src/lib/report-markdown.ts`（Markdown 报告生成）
+- `src/components/calendar/DayDetailDrawer.tsx`（日历抽屉组件）
+- `docs/QA_CHECKLIST.md`（功能验收清单，作为线索）
+
+五、下一步建议
+1. **确认数据持久化方案**：建议检索 `src/lib/` 或 `src/hooks/` 目录下是否存在 `localStorage`、`IndexedDB` 或 `fetch`/`axios` 调用，以明确数据存储方式。
+2. **确认后端存在性**：建议检索 `src/app/api/` 目录或 `server/` 目录，确认是否存在 API 路由或服务端代码。
+3. **验证国际化实现**：建议检索 `src/lib/i18n.ts` 中 `dictionaries` 的完整定义，以及 `layout.tsx` 中是否包含语言切换逻辑（如 `useParams` 或 `useRouter`）。
+
+来源：
+1. docs/QA_CHECKLIST.md
+2. src/app/layout.tsx
+3. src/lib/i18n.ts
+4. src/lib/report-calculations.ts
+5. src/app/trades/page.tsx
+6. src/components/trades/TradesTable.tsx
+7. src/lib/review-seed.ts
+8. src/components/calendar/DayDetailDrawer.tsx
+... 另有 2 个来源已省略
+
+Token：input=3073, output=979, total=4052

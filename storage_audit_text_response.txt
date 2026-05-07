@@ -1,0 +1,83 @@
+【存储审计｜trade-journal】
+
+结论：
+- localStorage：存在直接证据
+- IndexedDB：当前扫描范围内未发现直接证据
+- 后端 API / 网络请求：当前扫描范围内未发现直接证据
+- 数据库依赖：当前扫描范围内未发现数据库相关依赖
+
+关键 flags：
+- has_localstorage_get=True
+- has_localstorage_set=True
+- has_storage_key=True
+- has_indexeddb=False
+- has_network_fetch=False
+- api_route_file_count=0
+- evidence_row_count=26
+
+证据来源：
+1. src/lib/i18n.ts
+2. src/components/providers/LanguageProvider.tsx
+3. src/components/providers/UserSettingsProvider.tsx
+4. src/components/providers/PlaybookStoreProvider.tsx
+5. src/components/providers/TradeStoreProvider.tsx
+6. src/components/providers/GoalStoreProvider.tsx
+7. src/components/providers/ReviewStoreProvider.tsx
+8. src/components/providers/NotesStoreProvider.tsx
+9. src/components/providers/PeriodReportStoreProvider.tsx
+
+审计摘要：
+好的，作为严谨的软件工程审计助手，我将严格依据您提供的证据表进行分析和回答。
+
+### 一、结论
+
+以下判断完全基于对项目 `trade-journal` 当前源码扫描范围（`/home/yiast/Trading-Journal-Website/trade-journal`）内提供的确定性证据表进行分析。
+
+- **localStorage**: 存在直接证据，项目广泛使用 `localStorage` 进行数据持久化。
+- **IndexedDB**: 当前扫描范围内未发现直接证据。
+- **后端 API / 网络请求**: 当前扫描范围内未发现直接证据。
+- **数据库**: 当前扫描范围内未发现直接证据。
+
+### 二、localStorage 直接证据
+
+项目在多个 Provider 组件中使用了 `localStorage` 进行数据读写，具体证据如下：
+
+1.  **语言设置 (Locale)**
+    - **存储 Key**: `trade-journal-locale`
+    - **来源文件**: `src/lib/i18n.ts:21` (定义 Key)
+    - **写入证据**: `src/components/providers/LanguageProvider.tsx:43` (`setItem`)
+    - **读取证据**: `src/components/providers/LanguageProvider.tsx:48, 52` (`getItem`)
+
+2.  **用户设置 (User Settings)**
+    - **存储 Key**: `trade-journal-settings-v1`
+    - **来源文件**: `src/components/providers/UserSettingsProvider.tsx:20` (定义 Key)
+    - **写入证据**: `src/components/providers/UserSettingsProvider.tsx:44` (`setItem`)
+    - **读取证据**: `src/components/providers/UserSettingsProvider.tsx:62` (`getItem`)
+
+3.  **交易记录 (Trades)**
+    - **存储 Key**: `trade-journal-trades-v1`
+    - **来源文件**: `src/components/providers/TradeStoreProvider.tsx:23` (定义 Key)
+    - **写入证据**: `src/components/providers/TradeStoreProvider.tsx:124` (`setItem`)
+    - **读取证据**: `src/components/providers/TradeStoreProvider.tsx:139` (`getItem`)
+
+4.  **交易计划 (Playbooks)**
+    - **存储 Key**: `trade-journal-playbooks-v1`
+    - **来源文件**: `src/components/providers/PlaybookStoreProvider.tsx:21` (定义 Key)
+    - **写入证据**: `src/components/providers/PlaybookStoreProvider.tsx:66` (`setItem`)
+    - **读取证据**: `src/components/providers/PlaybookStoreProvider.tsx:82` (`getItem`)
+
+5.  **交易目标 (Goals)**
+    - **存储 Key**: `trade-journal-goals-v1`
+    - **来源文件**: `src/components/providers/GoalStoreProvider.tsx:18` (定义 Key)
+    - **写入证据**: `src/components/providers/GoalStoreProvider.tsx:64` (`setItem`)
+    - **读取证据**: `src/components/providers/GoalStoreProvider.tsx:81` (`getItem`)
+
+6.  **每日复盘 (Reviews)**
+    - **存储 Key**: `trade-journal-daily-reviews-v1`
+    - **来源文件**: `src/components/providers/ReviewStoreProvider.tsx:22` (定义 Key)
+    - **写入证据**: `src/components/providers/ReviewStoreProvider.tsx:93` (`setItem`)
+    - **读取证据**: `src/components/providers/Review
+
+... [已截断]
+
+Token：input=1340, output=1441, total=2781

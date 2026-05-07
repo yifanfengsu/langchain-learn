@@ -1,0 +1,46 @@
+【RAG 问答｜trade-journal】
+问题：这个交易日志网站是什么技术栈？请基于项目文件回答。
+
+回答：
+一、结论
+该交易日志网站是一个基于 **Next.js 16** 和 **React 19** 构建的**前端单页应用**。本次检索上下文未发现后端 API、数据库、Server Action 或服务端数据层的直接证据，因此不能将其称为“全栈”项目。
+
+二、直接证据
+1. **框架与运行时**：`package.json` 中明确声明依赖 `"next": "16.2.4"`、`"react": "19.2.4"`、`"react-dom": "19.2.4"`，且脚本包含 `"dev": "next dev"`、`"build": "next build"`、`"start": "next start"`，证明项目使用 Next.js 作为框架。
+2. **UI 与样式**：依赖 `"tailwindcss": "^4"`、`"@tailwindcss/postcss": "^4"`、`"clsx": "^2.1.1"`、`"tailwind-merge": "^3.5.0"`，表明使用 Tailwind CSS 进行样式管理。
+3. **图表库**：依赖 `"recharts": "^3.8.1"`，用于数据可视化。
+4. **国际化**：`src/lib/i18n.ts` 文件定义了中英文双语字典，支持多语言切换。
+5. **类型系统**：`"typescript": "^5"` 作为开发依赖，项目使用 TypeScript。
+
+三、线索、推断与不确定性
+- **线索**：`src/lib/review-seed.ts` 和 `src/lib/report-calculations.ts` 等文件包含数据生成和计算逻辑，暗示项目可能使用本地数据（如内存或文件）进行演示或开发。
+- **推断**：基于 `QA_CHECKLIST.md` 中“备份与恢复”条目提到“导出备份 JSON”，以及“本地概览立即更新”等描述，推测数据可能存储在浏览器本地（如 localStorage 或 IndexedDB），但**本次检索上下文未发现 localStorage 或 IndexedDB 的直接代码证据**。
+- **不确定性**：无法确定数据持久化方式（本地存储、内存、或未暴露的后端服务）。`has_direct_localstorage_get_or_set=false` 且 `has_indexeddb_evidence=false`，因此不能断言使用了任何特定存储方案。
+
+四、涉及文件
+- `package.json`（框架、依赖、脚本）
+- `src/app/layout.tsx`（根布局，Next.js App Router）
+- `src/lib/i18n.ts`（国际化字典）
+- `src/lib/report-calculations.ts`（报告计算逻辑）
+- `src/lib/review-seed.ts`（种子数据）
+- `src/components/trades/TradesTable.tsx`（交易表格组件）
+- `src/components/calendar/DayDetailDrawer.tsx`（日历抽屉组件）
+- `src/lib/report-markdown.ts`（报告 Markdown 生成）
+
+五、下一步建议
+1. 若要确认数据存储方式，建议检索 `src/lib` 或 `src/hooks` 目录下是否有 `localStorage`、`IndexedDB` 或 `fetch` 相关代码。
+2. 若要确认是否存在后端服务，建议检索 `src/app/api` 目录或 `server` 相关文件。
+3. 若要验证全栈能力，需查找 Server Action、API Route 或数据库连接代码。
+
+来源：
+1. docs/QA_CHECKLIST.md
+2. src/app/layout.tsx
+3. src/lib/i18n.ts
+4. src/lib/report-calculations.ts
+5. src/app/trades/page.tsx
+6. src/components/trades/TradesTable.tsx
+7. src/lib/review-seed.ts
+8. src/components/calendar/DayDetailDrawer.tsx
+... 另有 2 个来源已省略
+
+Token：input=3073, output=738, total=3811
